@@ -1,11 +1,12 @@
 <footer class="site-footer">
   <p class="footer-sponsor">
-    {{ with resources.Get "images/b4os.png" }}
-      {{ with . | fingerprint }}
-        <img src="{{ .RelPermalink }}" alt="Librería de Satoshi" class="footer-sponsor-logo">
+    {{ with resources.Get "images/ismos.png" }}
+      {{/* Recorta el margen negro del PNG original. */}}
+      {{ with (.Crop "620x620 center").Resize "256x" | fingerprint }}
+        <a href="https://ismos.xyz/en/" target="_blank" rel="noopener"><img src="{{ .RelPermalink }}" alt="ISMOS" class="footer-sponsor-logo"></a>
       {{ end }}
     {{ end }}
-    <span>Una iniciativa de Librería de Satoshi</span>
+    <span>Una iniciativa de ISMOS</span>
   </p>
   <p>Archivo generado a partir de las sesiones de Discord del PR Review Club en Español.</p>
 </footer>

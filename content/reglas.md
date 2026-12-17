@@ -2,7 +2,7 @@
 title: "Reglas"
 ---
 
-Bienvenid@ al PR Review Club en ESP, una iniciativa de [Librería de Satoshi](https://libreriadesatoshi.com/) para ayudar a devs a empezar revisando PRs de Core.
+Bienvenid@ al PR Review Club en ESP, una iniciativa de [ISMOS](https://ismos.xyz/) para ayudar a devs a empezar revisando PRs de Core.
 
 ## ¿Cómo proponer un PR?
 
