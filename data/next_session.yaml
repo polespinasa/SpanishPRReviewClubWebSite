@@ -1,0 +1,39 @@
+# Plantilla de una sesión nueva.
+#
+#   cp data/pr_template.yml data/next_session.yaml
+#
+# cuando ya ha pasado y se archiva la sesion exportando los chats y moviendo este archivo
+# como metadata.yaml a la carpeta data/discord/pr-XXXXX/metadata.yaml
+#
+# Ver "Anunciar la próxima sesión" y "Cerrar una sesión y archivarla" en el README.
+
+enabled: true
+
+title: "Nuevo PR Review Club!!"
+date_display: "Miércoles 23 de Diciembre a las 6pm CET"        # p. ej. "Jueves 30 de Julio a las 7pm CEST"
+event_url: "https://discord.gg/9T7QfKaa?event=1583406214396641320"           # url del evento de Discord, opcional
+
+host:
+  name: "Andrea Díaz Correia"
+  url: "https://github.com/andreadiazcorreia"             # opcional, deja "" si no hay
+
+pr:
+  name: "#36372 — p2p: replace full outbound peers that don't support tx relay (take 2)"              # p. ej. "#35501 — wallet: store all witness variants of a transaction"
+  url: "https://github.com/bitcoin/bitcoin/pull/36372"
+
+questions:
+  - "¿En qué se diferencian un peer inbound y uno outbound, qué retransmiten las conexiones full-relay y block-relay-only y por qué es importante para la seguridad que el nodo elija sus propios peers salientes?"
+  - "Si un peer outbound-full-relay nos envía un mensaje version con relay=false, ¿qué nos está pidiendo y qué sigue aportando esa conexión? ¿Por qué importa esto cuando todos los cupos están ocupados?"
+  - "En el commit [53fe655](https://github.com/bitcoin/bitcoin/pull/36372/commits/53fe6554dec29b0318627979b8d2beca747fd849) («refactor: rename ForEachNode and remove duplicate checks»), ¿qué comprobaciones ya hacía el iterador? ¿Por qué se pueden eliminar del código que lo llama?"
+  - "En el commit [61e11ba](https://github.com/bitcoin/bitcoin/pull/36372/commits/61e11ba5645a967ea3b4c3d11c2fb0a2338383f2) («p2p: Don't protect outbound peers not participating in tx relay»), ¿cómo podía quedar protegido con m_protect un peer con relay=false? ¿Por qué el PR conserva esa posibilidad si nuestro nodo se ejecuta con -blocksonly?"
+  - "En el commit [8620405](https://github.com/bitcoin/bitcoin/pull/36372/commits/8620405a3f9c0c401a7bae66d078189ab9d96911) («p2p: Replace outbound peers not participating in tx relay»), ¿cómo pasa el nodo de detectar un candidato a intentar abrir otra conexión? ¿Por qué intenta abrir la nueva conexión antes de cerrar la anterior?"
+  - "Si hay una conexión de más y dos candidatos a desconectar, uno con relay=false que acaba de anunciar un bloque y otro con relay=true que hace tiempo no anuncia bloques, ¿a cuál desconectaría primero el nodo con este cambio? ¿Cómo decide si ambos tienen el mismo valor de relay?"
+  - "Si la única conexión outbound-full-relay por Tor es con un peer que anuncia relay=false, ¿se la puede reemplazar? ¿Cambia la respuesta si ya hay otra conexión por Tor que es manual o block-relay-only?"
+  - "Si el peer nuevo completa el handshake con relay=true, ¿qué sabemos de ese peer y qué todavía no sabemos? ¿Valdría la pena esperar a ver si realmente retransmite transacciones antes de cerrar la conexión anterior?"
+  - "En el commit [857043a](https://github.com/bitcoin/bitcoin/pull/36372/commits/857043a2082e42a748c9fd9a79a4c6efbb4d1346) («test: add test for interaction with -blocksonly peers»), ¿por qué la prueba usa dos peers y adelanta el reloj? ¿Qué demuestra la prueba en Python, qué agrega la de C++ y qué queda sin comprobar?"
+  - "Después de revisar el PR, ¿le darías un ACK? ¿Por qué? Si todavía no, ¿qué te falta comprobar o qué le pedirías al autor que cambie?"
+questions_note: "Las preguntas se publicarán unos días antes de la sesión."
+
+# Solo se usan una vez archivada la sesión: alimentan los filtros de la landing.
+author: "fjahr"              # usuario de GitHub que abrió la PR
+tags: [p2p]                # p. ej. [wallet, mempool, p2p]
